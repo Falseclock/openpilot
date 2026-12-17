@@ -24,7 +24,10 @@ function agnos_init {
     if $AGNOS_PY --verify $MANIFEST; then
       sudo reboot
     fi
-    $DIR/system/hardware/tici/updater $AGNOS_PY $MANIFEST
+    # The AGNOS 11.8 Python environment lacks Jeepney, required by the Wi-Fi UI.
+    # Scope the MIT-licensed 0.9.0 fallback from AGNOS 18.4 to the updater only.
+    PYTHONPATH="${PYTHONPATH:+$PYTHONPATH:}$DIR/system/hardware/tici/updater_deps" \
+      python3 "$DIR/system/hardware/tici/updater_touch.py" "$DIR/system/hardware/tici/updater" "$AGNOS_PY" "$MANIFEST"
   fi
 }
 
